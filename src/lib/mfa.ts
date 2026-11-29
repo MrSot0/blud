@@ -5,6 +5,11 @@
 
 import { sb } from './supabase';
 
+// TEMPORAL: verificación en dos pasos desactivada. No se pide el código al entrar ni se obliga al
+// personal a activarla. Va junto con la migración 20261128120000_blud_mfa_desactivada.sql.
+// Para reactivarla: pon `false` y aplica de nuevo 20261111200000_blud_mfa.sql.
+export const MFA_DISABLED = true;
+
 export interface Factor { id: string; nombre: string; creado: string }
 
 const cliente = () => {
@@ -76,6 +81,7 @@ export async function desactivar(factorId: string): Promise<void> {
  * diálogo de MfaObligatoria.astro (no se puede cerrar con Esc) hasta que la active o cierre sesión.
  */
 export async function exigirAlPersonal(): Promise<void> {
+  if (MFA_DISABLED) return;
   const dlg = document.querySelector<HTMLDialogElement>('[data-mfa-ob]');
   if (!dlg || !sb()) return;
   let activos: Factor[];

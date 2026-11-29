@@ -4,7 +4,7 @@
 // En ambos, la sesión se resume en 'blud-session' para que la interfaz la lea sin esperar a la red.
 
 import { PERFILES_KEY, limpiarCache, sb, sincronizar, usaSupabase } from './supabase';
-import { faltaSegundoPaso, verificarCodigo } from './mfa';
+import { faltaSegundoPaso, verificarCodigo, MFA_DISABLED } from './mfa';
 
 /** Rol del usuario. Lo asigna el sistema, NUNCA el formulario de registro público. */
 export type Role = 'donante' | 'operador' | 'laboratorio' | 'soporte' | 'director';
@@ -193,7 +193,7 @@ async function loginRemoto(email: string, password: string, remember: boolean): 
       return { ok: false, error: mensajeAuth(error), noConfirmado };
     }
     // RF-T6: si la cuenta tiene verificación en dos pasos, falta el código antes de abrir la sesión de BLUD.
-    if (await faltaSegundoPaso()) {
+    if (!MFA_DISABLED && (await faltaSegundoPaso())) {
       recordarSesion = remember;
       return { ok: false, error: '', segundoPaso: true };
     }
