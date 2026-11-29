@@ -315,7 +315,7 @@ export async function verificarSesionRemota(): Promise<boolean> {
   const { data } = await c.auth.getSession();
   const uid = data.session?.user.id;
   // Una sesión que no pasó el segundo paso no vale para entrar al portal.
-  if (uid && (await faltaSegundoPaso())) {
+  if (uid && !MFA_DISABLED && (await faltaSegundoPaso())) {
     logout();
     return false;
   }
