@@ -88,7 +88,7 @@ los RF está anotado como comentario en la sección donde irá.
   Administración: Cuentas, Incidencias, Correcciones, Bitácora · Cuenta): avisos, bandeja de tickets (de donantes y del personal), consulta de donantes
   en solo lectura, chat y bitácora de toda la red.
 
-## 5. Cuentas de prueba (en `src/lib/auth.ts`, selector del login)
+## 5. Cuentas de prueba (en `src/lib/auth.ts`; desde el 07-12-2026 ya no se muestran en el login)
 
 | Correo | Clave | Rol | Notas |
 |---|---|---|---|

@@ -5,10 +5,6 @@ import AuthShell from '../components/auth/AuthShell.astro';
 import PasswordInput from '../components/auth/PasswordInput.astro';
 import SubmitButton from '../components/auth/SubmitButton.astro';
 import Icon from '../components/Icon.astro';
-import { demoUsers } from '../lib/auth';
-
-// Con base real las cuentas de prueba no se publican en la página: cualquiera podría entrar con ellas.
-const baseReal = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
 ---
 
 <Layout title="BLUD | Iniciar sesión">
@@ -95,34 +91,6 @@ const baseReal = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.
         <button type="submit" class="btn btn-primary sm:px-10" id="codigo-enviar">Verificar y entrar</button>
       </div>
     </form>
-
-    <!-- Cuentas de prueba: existen en modo demo y en la base real (las crea supabase/seed.sql) -->
-    <div class="mt-8 rounded-panel border border-dashed border-line-strong p-4 sm:p-5" data-demo-list>
-      <p class="flex items-center gap-2 text-sm font-semibold text-ink">
-        <Icon name="info" class="size-4 text-ink-3" />
-        Cuentas de prueba
-      </p>
-      <p class="mt-1 text-sm text-ink-3">{baseReal ? 'Úsalas para probar cada rol: donante, operador, laboratorio, soporte y dirección.' : 'Úsalas para probar el acceso. Las cuentas nuevas se guardan en este navegador.'}</p>
-      <ul class="mt-4 grid gap-2">
-        {demoUsers.map((user) => (
-          <li class="flex items-center gap-3 rounded-control bg-sunken px-3 py-2.5">
-            <div class="min-w-0 flex-1 font-mono text-xs leading-relaxed text-ink-2">
-              <p class="truncate"><span class="text-ink-3">correo</span> {user.email}</p>
-              <p class="truncate"><span class="text-ink-3">clave&nbsp;</span> {user.password}</p>
-            </div>
-            <button
-              type="button"
-              class="btn btn-secondary btn-sm shrink-0 pointer-coarse:min-h-11"
-              data-demo-email={user.email}
-              data-demo-password={user.password}
-            >
-              Usar
-              <span class="sr-only">la cuenta de {user.name}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
 
     <p class="mt-10 border-t border-line pt-6 text-ink-2">
       ¿No tienes cuenta?
@@ -221,18 +189,6 @@ const baseReal = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.
     emailInput.addEventListener('input', () => { if (isShowingError(emailError)) validateEmail(); showFormError(null); });
     passwordInput.addEventListener('input', () => { if (isShowingError(passwordError)) validatePassword(); showFormError(null); });
 
-    // Rellena el formulario con una cuenta de prueba.
-    document.querySelectorAll<HTMLButtonElement>('[data-demo-email]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        emailInput.value = btn.dataset.demoEmail ?? '';
-        passwordInput.value = btn.dataset.demoPassword ?? '';
-        clearError(emailInput, emailError);
-        clearError(passwordInput, passwordError);
-        showFormError(null);
-        submit?.focus();
-      })
-    );
-
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       showFormError(null);
@@ -284,7 +240,6 @@ const baseReal = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.
       showFormError(null);
       form!.classList.add('hidden');
       form!.classList.remove('flex');
-      document.querySelector<HTMLElement>('[data-demo-list]')?.classList.add('hidden');
       codigoForm.classList.remove('hidden');
       codigoForm.classList.add('flex');
       codigo.value = '';
@@ -313,7 +268,6 @@ const baseReal = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.
       form!.classList.remove('hidden');
       form!.classList.add('flex');
       passwordInput.value = '';
-      document.querySelector<HTMLElement>('[data-demo-list]')?.classList.remove('hidden');
       emailInput.focus();
     });
 
