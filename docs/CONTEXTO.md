@@ -179,23 +179,24 @@ fusionaron en las `@blud.app` y se borraron; quedan 6 donantes de ejemplo `@blud
 - Citas del centro con selector de sede; bandeja de citas; Donantes unificado con el QR (`f4dada2`, `a393645`).
 - Fases 1 y 2: evaluación/extracción/DIN y compatibilidad (`b36ff26`, `37546e0`).
 
-## 8. Pendiente (orden recomendado)
+## 8. Pendiente (orden recomendado, al 08-12-2026)
 
-1. ~~Aplicar `20261125120000` y `20261125150000`~~ **Hecho el 26 y 27-11-2026** (más `20261126100000_blud_operaciones_cortas`;
-   `bitacora_auditoria.operacion` es varchar(20)). Antes: (ver
-   sección 7) y probar como operador, laboratorio, director y soporte con SQL `begin … rollback`. Revisar en la base los
-   valores reales del enum de `unidadsangre.estado` (la corrección ofrece Cuarentena, Disponible, Reservado, EnTransito,
-   Descartado y Transfundido).
-2. **RF pendientes con interfaz**: S4 (tiempos de soporte), H6 (devolución de bolsas), L8 (variantes del
-   componente), I3 (ubicación física), DS3/DS4 (envío y recepción), TR5 (sugerencia por IA). Ver
-   `docs/requerimientos-funcionales.md`.
-3. **Mensajes** para laboratorio y entre directores (para pedidos entre centros): requiere canales nuevos en
-   Realtime. Hoy el laboratorio contacta al donante a través del operador.
-4. **Sedes desde la base**: `/centros`, Donar y el diálogo de agendar aún usan `src/data/centers.ts` (los horarios
-   están duplicados en `sede`); la cita se enlaza por nombre. Horario y cupos ya se validan en el servidor (RF-D7).
-5. Agregación en servidor para rangos > 1 año (mapa de calor «Todo», reportes); notas internas de tickets antiguos;
-   triggers lentos en inserciones masivas; prioridad «urgente» en reportes del personal (g_ticket la ignora).
-6. **Avisos por correo (T10, D8)**: requieren configurar SMTP en Supabase (las plantillas `supabase/templates/`
-   ya existen y necesitan SMTP para editarse). Decidir si la 2FA será obligatoria para el personal.
+Requerimientos: 85 hechos, 2 parciales (T7, D6), 4 pendientes (T10, D8, L11, TR5) y 1 que cambió (DIR7).
+
+1. **RF-D6**: próxima donación según el tipo de extracción (hoy solo por sexo: 90 / 120 días). Falta que el usuario
+   decida los intervalos (aféresis de plaquetas, de plasma, doble eritrocitaria).
+2. **Migración `20261128120000_blud_mfa_desactivada.sql`**: el archivo del repositorio son 507 bytes en cero (se
+   corrompió al guardarlo). Según su commit, solo hace que `_falta_segundo_paso()` devuelva false. Reescribirla y
+   confirmar si se aplicó en la base. La 2FA está desactivada temporalmente (`MFA_DISABLED` en `src/lib/mfa.ts`).
+3. **RF-T7**: que Bluddie ejecute operaciones simples (hoy solo guía).
+4. **Servicios externos**: T10 y D8 (correo y WhatsApp: SMTP en Supabase y un proveedor de WhatsApp), L11
+   (analizadores del laboratorio), TR5 (asignación sugerida por IA).
+5. **Mensajes** para laboratorio y entre directores: canales nuevos en Realtime.
+6. **Sedes desde la base**: `/centros`, Donar y el diálogo de agendar usan `src/data/centers.ts` (horarios duplicados en
+   `sede`); la cita se enlaza por nombre.
+7. Agregación en servidor para rangos > 1 año (mapa de calor «Todo», reportes); prioridad «urgente» en reportes del
+   personal (g_ticket la ignora).
+8. Issue #11 (video del hero): fuera de alcance por decisión del usuario.
+9. Decisiones abiertas: malaria, vencimiento del plasma, intervalo por tipo de extracción (D6), chat del personal.
 
 Detalle completo de la revisión de roles: [`docs/revision-roles.md`](./revision-roles.md).
